@@ -75,8 +75,9 @@ To change the look: edit `chosen.json` (or paste a new designer export there), u
 `render_all` before building (`cd tools && python3 -c "import system_icons as s; s.render_all('../res/icons')"`).
 
 Not ported from the designer (the launcher cannot do them): blurred background behind the bar, label fonts, the
-brightness boost on a selected pill, and the desaturation of unselected icons. With the chosen design there are no
-name labels and no clock, so the label styling options are not carried either.
+brightness boost on a selected pill, and the desaturation of unselected icons. Name labels are off by default.
+The **Names under icons** option adds a row for the focused tile's name. The apps page shows a local HH:mm clock
+above the bar when there is room beside the navigation hint.
 
 ## Build
 

@@ -91,7 +91,8 @@ const tick = () => new Promise(r => setImmediate(r));
     assert.match(page, /src="\/dock\/icon\?slug=netflix"/);
     assert.match(page, /<i class="lp-divider"><\/i>[^]*lp-oval[^]*slug=settings/, 'Settings is an oval pill after the divider');
     assert.match(page, /class="lp-tile lp-sel"[^>]*><img alt="Netflix" src="\/dock\/icon\?slug=netflix"/, 'the first app is the selected one');
-    assert.doesNotMatch(page, /lp-label/, 'no name or clock row: the design shows none');
+    assert.doesNotMatch(page, /class="lp-name"/, 'names are off by default');
+    assert.match(page, /<div class="lp-clock">21:34<\/div>/, 'the clock is visible with names off');
     assert.match(page, /<div class="lp-hint">Source/, 'the hint over the bar');
     assert.match(sandbox.operationEntries[0].message, /Launcher on and running\. Press Home on the remote to open it\./, 'recorded in Actions');
 
@@ -163,6 +164,7 @@ const tick = () => new Promise(r => setImmediate(r));
     assert.doesNotMatch(sandbox.previewMarkup({entries:row}),/lp-name/,'off: the preview is as before');
     assert.match(sandbox.previewMarkup({entries:row,nameLabels:true}),/lp-names/);
     assert.match(sandbox.previewMarkup({entries:row,nameLabels:true}),/<div class="lp-name" style="width:112px"><span>Netflix<\/span>/,'the selected (first) tile is named');
+    assert.match(sandbox.previewMarkup({entries:row,nameLabels:true}),/class="lp-clock"/,'names leave the clock visible');
     assert.match(sandbox.previewMarkup({entries:row,nameLabels:true,noMotion:true}),/class="lp-name" style="width:92px"/,'Reduce motion: the icon keeps its size');
 
     // The Custom launcher tab: the user's own app on the Home key.
